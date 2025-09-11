@@ -18,7 +18,6 @@ return new class extends Migration
             $table->date('datum');
             $table->time('starttijd');
             $table->time('eindtijd')->nullable();
-            $table->integer('max_deelnemers')->default(20);
             $table->timestamps();
         });
     }

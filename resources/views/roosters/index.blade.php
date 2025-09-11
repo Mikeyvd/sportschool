@@ -1,37 +1,25 @@
-<!-- resources/views/rooster/index.blade.php -->
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Mijn Rooster</h2>
+    </x-slot>
 
-@section('content')
-<h1>Mijn Rooster</h1>
+    <div class="py-6">
+        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 bg-white shadow-md rounded p-6">
+            <h3 class="text-2xl font-bold mb-4">Overzicht van je lessen</h3>
 
-<table border="1" cellpadding="10">
-    <thead>
-        <tr>
-            <th>Datum</th>
-            <th>Les</th>
-            <th>Starttijd</th>
-            <th>Eindtijd</th>
-            <th>Instructeur</th>
-            <th>Actie</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($lessen as $les)
-        <tr>
-            <td>{{ $les->datum }}</td>
-            <td>{{ $les->naam }}</td>
-            <td>{{ $les->starttijd }}</td>
-            <td>{{ $les->eindtijd ?? '-' }}</td>
-            <td>{{ $les->instructeur ?? '-' }}</td>
-            <td>
-                <form action="" method="POST">
-                    @csrf
-                    <input type="hidden" name="les_id" value="{{ $les->id }}">
-                    <button type="submit">Reserveren</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
-@endsection
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @forelse($reserveringen as $reservering)
+                    <div class="p-4 border rounded shadow-sm">
+                        <p><strong>Les:</strong> {{ $reservering->les->naam }}</p>
+                        <p><strong>Datum:</strong> {{ $reservering->les->datum }}</p>
+                        <p><strong>Starttijd:</strong> {{ $reservering->les->starttijd }}</p>
+                        <p><strong>Eindtijd:</strong> {{ $reservering->les->eindtijd }}</p>
+                        <p><strong>Omschrijving:</strong> {{ $reservering->les->omschrijving }}</p>
+                    </div>
+                @empty
+                    <p>Je hebt nog geen lessen gereserveerd.</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+</x-app-layout>

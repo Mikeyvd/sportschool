@@ -3,22 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Models\Rooster;
-use App\Models\Lessen;
+use App\Models\Les;
 use App\Models\Reservering;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class RoosterController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-          $lessen = Lessen::all();
-          $rooster = Rooster::all();
-         $reservering = Reservering::all();
-    return view('roosters.index', compact('rooster', 'lessen', 'reservering'));
-    }
+public function index()
+{
+    $lessen = Les::all();
+    $rooster = Rooster::all();
+    $reserveringen = Reservering::with('les')
+        ->where('user_id', Auth::id())
+        ->get();
+
+    return view('roosters.index', compact('rooster', 'lessen', 'reserveringen'));
+}
+
+
 
     /**
      * Show the form for creating a new resource.

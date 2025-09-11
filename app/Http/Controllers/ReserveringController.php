@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Reservering;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReserveringController extends Controller
 {
@@ -12,16 +13,12 @@ class ReserveringController extends Controller
      */
     public function index()
     {
-          $reservering = Reservering::all();
-    return view('reserveringen.index', compact('reservering'));
-    }
+        // Alleen de reserveringen van de ingelogde gebruiker ophalen
+        $reserveringen = Reservering::with('les')
+            ->where('user_id', Auth::id())
+            ->get();
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return view('reserveringen.index', compact('reserveringen'));
     }
 
     /**
@@ -29,38 +26,31 @@ class ReserveringController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $request->validate([
+            'les_id' => 'required|exists:lessen,id',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Reservering $reservering)
-    {
-        //
-    }
+        Reservering::create([
+            'user_id' => Auth::id(),
+            'les_id' => $request->les_id,
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Reservering $reservering)
-    {
-        //
+        return redirect()->back()->with('success', 'Reservering succesvol!');
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Reservering $reservering)
-    {
-        //
-    }
+    
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Reservering $reservering)
     {
-        //
+        // Alleen de eigenaar mag verwijderen
+        if ($reservering->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $reservering->delete();
+
+        return redirect()->back()->with('success', 'Reservering verwijderd!');
     }
 }

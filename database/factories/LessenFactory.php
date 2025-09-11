@@ -14,10 +14,20 @@ class LessenFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition(): array
-    {
-        return [
-            //
-        ];
-    }
+public function definition()
+{
+    $start = $this->faker->dateTimeBetween('now', '+1 month');
+    $end = (clone $start)->modify('+1 hour'); // eindtijd 1 uur later
+
+    return [
+        'naam' => $this->faker->randomElement(['Yoga', 'Kickboksen', 'Crossfit', 'Zumba', 'Spinning']),
+        'omschrijving' => $this->faker->sentence(8),
+        'datum' => $start->format('Y-m-d'),
+        'starttijd' => $start->format('H:i:s'),
+        'eindtijd' => $end->format('H:i:s'),
+        'instructeur' => $this->faker->name(),
+    ];
+}
+
+
 }

@@ -10,8 +10,9 @@ class LessenSeeder extends Seeder
     /**
      * Run the database seeds.
      */
-    public function run(): void
-    {
-        //
-    }
+   public function run(): void
+{
+    \App\Models\Les::factory()->count(10)->create();
+}
+
 }
